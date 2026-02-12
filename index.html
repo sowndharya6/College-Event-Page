@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bannari Amman College Events</title>
+<style>
+body { font-family: Arial; margin: 0; }
+
+header {
+  background: darkgreen;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+nav a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+input, select {
+  margin: 10px;
+  padding: 5px;
+}
+
+.event {
+  border: 1px solid gray;
+  padding: 10px;
+  margin: 10px;
+}
+
+button {
+  padding: 5px;
+  background: darkgreen;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Bannari Amman College</h2>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Events</a>
+    <a href="#">Admissions</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<input type="text" id="search" placeholder="Search events">
+<select id="category">
+  <option value="All">All</option>
+  <option value="Sports">Sports</option>
+  <option value="Workshop">Workshop</option>
+</select>
+
+<div id="events"></div>
+
+<script>
+const events = [
+  {title:"Football Match", date:"2026-02-15", category:"Sports"},
+  {title:"AI Workshop", date:"2026-02-20", category:"Workshop"},
+  {title:"Basketball Game", date:"2026-02-18", category:"Sports"}
+];
+
+function showEvents() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("category").value;
+  const container = document.getElementById("events");
+
+  container.innerHTML = "";
+
+  events.forEach(event => {
+    if ((category === "All" || event.category === category) &&
+        event.title.toLowerCase().includes(search)) {
+
+      container.innerHTML += `
+        <div class="event">
+          <h3>${event.title}</h3>
+          <p>Date: ${event.date}</p>
+          <p>Category: ${event.category}</p>
+          <button onclick="alert('More details coming soon!')">
+            View Details
+          </button>
+        </div>
+      `;
+    }
+  });
+}
+
+document.getElementById("search").addEventListener("input", showEvents);
+document.getElementById("category").addEventListener("change", showEvents);
+
+showEvents();
+</script>
+
+</body>
+</html>
